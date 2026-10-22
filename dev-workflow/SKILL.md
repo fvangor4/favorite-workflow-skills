@@ -7,6 +7,8 @@ description: Routes non-trivial code changes through a plan → implement → re
 
 The entry point. This skill holds no domain logic — it decides whether the workflow applies, then dispatches based on state.
 
+**Requires:** the `plan-work`, `implement-task`, `review-changes`, `codebase-recon` and `debug-rootcause` skills, installed in the same skills folder as this one. If the skill a state dispatches to is missing, stop and tell the user to install the whole dev-workflow group from https://github.com/fvangor4/favorite-workflow-skills. Do not improvise the missing skill.
+
 ## Step 1: Is this trivial?
 
 A change is trivial only if it is **a single-file edit under ~20 lines that adds no new behavior**: typo, log message, comment, formatting, dependency bump, renaming a local variable.

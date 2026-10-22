@@ -7,7 +7,9 @@ description: Creates and develops the work file for a code change — intent, op
 
 Produces a `docs/work/` file that a human approves. Writing implementation code during this skill is forbidden.
 
-Read `dev-workflow/references/work-file.md` for the file structure and `dev-workflow/references/contract.md` for the contract before you start.
+Read `../dev-workflow/references/work-file.md` for the file structure and `../dev-workflow/references/contract.md` for the contract before you start (paths are relative to this skill's directory).
+
+**Requires:** `dev-workflow` installed in the same skills folder as this skill (its `references/` files are read directly), plus the `codebase-recon` skill. If either is missing, stop and tell the user to install the whole dev-workflow group from https://github.com/fvangor4/favorite-workflow-skills. Do not improvise the missing pieces.
 
 ## Step 1: Create the file immediately
 
@@ -33,7 +35,7 @@ Write the answers into **Intent** as you get them. Anything the user defers goes
 
 ## Step 3: Set the contract
 
-Run the escalation checklist in `contract.md` against the change. Record `triggers_fired`. Write the resulting `rigor:` block into frontmatter.
+Run the escalation checklist in `../dev-workflow/references/contract.md` against the change. Record `triggers_fired`. Write the resulting `rigor:` block into frontmatter.
 
 You are pattern-matching against named categories, not estimating risk. If a category applies, it fires — even if the change feels small.
 

@@ -5,13 +5,15 @@ description: Executes the next pending task from an approved work file, then dis
 
 # Implement Task
 
-Executes exactly one task from an approved work file. Read `dev-workflow/references/work-file.md` and `dev-workflow/references/contract.md` if you have not already.
+Executes exactly one task from an approved work file. Read `../dev-workflow/references/work-file.md` and `../dev-workflow/references/contract.md` (paths are relative to this skill's directory) if you have not already.
+
+**Requires:** `dev-workflow` installed in the same skills folder as this skill (its `references/` files are read directly), plus the `plan-work`, `review-changes` and `codebase-recon` skills. If any of these files or skills is missing, stop and tell the user to install the whole dev-workflow group from https://github.com/fvangor4/favorite-workflow-skills. Do not improvise the missing pieces.
 
 ## Step 1: Read state and resolve the contract
 
 Read the work file. Confirm `status: approved` — if it is `draft`, stop and go back to `plan-work`.
 
-Take the **first `[ ]` task**. Resolve its effective contract: file-level `rigor:`, overridden by the task's own `rigor:` line, with ratchets raise-only. Details in `contract.md`.
+Take the **first `[ ]` task**. Resolve its effective contract: file-level `rigor:`, overridden by the task's own `rigor:` line, with ratchets raise-only. Details in `../dev-workflow/references/contract.md`.
 
 ## Step 2: Load only what the task names
 
@@ -27,7 +29,7 @@ Do not guess, and do not start grepping. Unbounded exploration inside implementa
 
 ## Step 4: Implement
 
-If `tests: tdd`, follow `dev-workflow/references/tdd-loop.md`.
+If `tests: tdd`, follow `../dev-workflow/references/tdd-loop.md`.
 
 If `tests: test-after`, write tests before marking the task implemented — "after" means after the implementation, not after the review.
 
