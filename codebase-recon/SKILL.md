@@ -43,6 +43,6 @@ The budget and word limit are the point. Capable models will keep exploring past
 
 ## Handling the result
 
-Write the answer where it will be reused — the **Unknowns** section of the work file, with its citations intact. An answer that stays only in context has to be bought again next session.
+Write the answer where it will be reused — the **Unknowns** section of the plan page in Notion, with its citations intact. If there is no plan, keep it in the conversation; do not save it in the project. An answer that stays only in context has to be bought again next session.
 
 If the result is `UNKNOWN`, either refine the question and re-dispatch once, or promote it to an **Open Question** for the human. Do not go exploring inline to make up the difference.

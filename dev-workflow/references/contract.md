@@ -2,13 +2,15 @@
 
 ## Resolution order
 
-**Checklist → file → task.** Read it in that order, every time:
+**Checklist → plan → task.** Read it in that order, every time:
 
 1. The **escalation checklist** proposes a starting contract from the nature of the change.
-2. The **file-level** `rigor:` block in frontmatter is what the human approved. It wins over the checklist.
-3. A **task-level** `rigor:` line overrides the file contract, for that task only, subject to the ratchet rule below.
+2. The **Contract** line at the top of the plan page is what the human approved. It wins over the checklist.
+3. A **task's own contract line** overrides the plan's, for that task only, subject to the ratchet rule below.
 
-If a task has no `rigor:` line, the file contract applies unchanged. Most tasks have no `rigor:` line.
+If a task has no contract line, the plan's contract applies unchanged. Most tasks have none.
+
+A small change with no plan (see `../SKILL.md`) runs with `review: code`, `review_at: end`.
 
 ## Keys
 
@@ -16,10 +18,10 @@ If a task has no `rigor:` line, the file contract applies unchanged. Most tasks 
 |---|---|---|---|
 | `tests` | `tdd` / `test-after` / `none` | `tdd` for new behavior | **raise only** |
 | `review` | `spec+code` / `code` / `skip` | `code` | **raise only** |
-| `review_at` | `per-task` / `end` | `end` | **raise only** |
+| `review_at` (written `review at` on the page) | `per-task` / `end` | `end` | **raise only** |
 | `rereview` | `always` / `on-nontrivial` / `never` | `always` | free |
 | `execution` | `inline` / `subagent` | `inline` | free |
-| `triggers_fired` | list | — | set by the checklist, never by hand |
+| `triggers_fired` (the Triggers fired line) | list | — | set by the checklist, never by hand |
 
 ## Ratchets vs levers
 
@@ -29,9 +31,11 @@ If a task has no `rigor:` line, the file contract applies unchanged. Most tasks 
 - `review`: `skip` < `code` < `spec+code`
 - `review_at`: `end` < `per-task`
 
-A task-level value below the file contract is an error. Keep the file contract's value and note the conflict in the Log.
+A task-level value below the plan's contract is an error. Keep the plan's value and note the conflict in the Log.
 
 **Levers** — `execution`, `rereview`. Cost and judgement choices with no quality guarantee attached. A task may set these either way.
+
+`review: skip` is only for a plan where the user chose it. It counts as the verdict: tick the task and write "review skipped, chosen by the user" in the Log.
 
 ## Escalation checklist
 

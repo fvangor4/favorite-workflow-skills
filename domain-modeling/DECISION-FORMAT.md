@@ -1,34 +1,23 @@
-# ADR Format
+# Decision Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
-
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
-
-## Template
+Decisions are dated lines in the `Decisions` section of the project's Notion card, oldest first:
 
 ```md
-# {Short title of the decision}
-
-{1-3 sentences: what's the context, what did we decide, and why.}
+- 2026-12-16: Google sign-in, not user names and passwords, so nobody has a password to forget.
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
+That's it. The value is in recording *that* a decision was made and *why*, not in filling out sections. One line is usually enough.
 
-## Optional sections
+Add a sentence only when it earns its place:
 
-Only include these when they add genuine value. Most ADRs won't need them.
+- **What was turned down**, when someone is likely to suggest it again
+- **What follows from it**, when the effect is not obvious
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
-- **Considered Options**: only when the rejected alternatives are worth remembering
-- **Consequences**: only when non-obvious downstream effects need to be called out
+When a decision changes, add a new line that says what it replaces, and add "Replaced on {date}" to the old one. Do not delete it.
 
-## Numbering
+## When to record one
 
-Scan `docs/adr/` for the highest existing number and increment by one.
-
-## When to offer an ADR
-
-All three of these must be true:
+A decision the user made that outlives the current piece of work is always worth a line. For anything else, all three of these must be true:
 
 1. **Hard to reverse**: the cost of changing your mind later is meaningful
 2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
