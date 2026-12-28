@@ -9,15 +9,21 @@ Independent review of a task. **Reviewers are always fresh subagents.** That iso
 
 ## What the reviewer sees
 
-Reviewers get **payloads, not pointers**. Mirror the Intent block and the diff into the brief. Do **not** give a reviewer the work file path.
+Reviewers get **payloads, not pointers**. Mirror the Intent block and the diff into the brief. Do **not** give a reviewer the plan page's address.
 
-This is deliberate: the work file contains the Log, which holds the implementer's own reasoning and any disagreement it recorded with earlier findings. A reviewer that read it would be anchored by exactly the thinking it is supposed to check independently.
+This is deliberate: the plan page contains the Log, which holds the implementer's own reasoning and any disagreement it recorded with earlier findings. A reviewer that read it would be anchored by exactly the thinking it is supposed to check independently.
 
 Get the diff from git rather than from the implementer:
 
 - task N → `git diff <last commit of task N-1>..<last commit of task N>`, or `git diff <base>..<...>` for task 1
+- the whole change, when `review_at` is `end` → `git diff <base>..HEAD`
+- a small change with no plan → `git diff <default branch>...HEAD`
 - uncommitted work in progress → `git diff HEAD`
 - a single fix → `git show <that commit>`
+
+When `review_at` is `end`, run the reviewers once for the whole change, with every task line in TASK. One verdict covers all the tasks.
+
+For a small change with no plan, TASK is the user's request in their own words, and CONTRACT is `tests=<what was done> triggers_fired=none`.
 
 ## Which reviewers run
 
@@ -38,7 +44,7 @@ You are checking a change against its stated intent. You did not write it.
 Do not fix anything. Do not comment on code style or implementation quality —
 a separate reviewer covers that.
 
-INTENT: <Intent block from the work file>
+INTENT: <Intent block from the plan page>
 TASK: <task line>
 DIFF: <diff for this task>
 
@@ -94,6 +100,6 @@ The payload is one commit, not the whole task. The spec reviewer re-runs only if
 
 ## Returning results
 
-Report the verdicts as received. Do not soften findings, do not pre-emptively argue with them, and do not fix anything here — `implement-task` handles findings, and it is allowed to disagree in writing.
+Report the verdicts as received. Do not soften findings, do not pre-emptively argue with them, and do not fix anything here — `implement-task` handles findings (or the session itself, for a small change), and it is allowed to disagree in writing.
 
 If both reviewers pass, say so in one line.

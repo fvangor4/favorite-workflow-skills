@@ -19,7 +19,7 @@ A behavior is something a caller could observe: "a conflicting claim returns wit
 
 ## Commits
 
-**One commit per task, not per cycle.** Review findings produce additional commits; each sha goes onto the task's `commits:` list.
+**One commit per task, not per cycle.** Review findings produce additional commits; each sha goes onto the task's commits line.
 
 ## The full suite
 

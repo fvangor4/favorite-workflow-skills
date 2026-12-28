@@ -25,4 +25,4 @@ Fix where the problem originates, not where it shows up. Add a regression test t
 
 ## Step 5: Record
 
-If a `docs/work/` file is active, add one line to its **Log** naming the cause. Then return to the workflow that sent you here.
+If there is an active plan page, add one line to its **Log** naming the cause (see `../dev-workflow/references/notion.md`). If there is none, tell the user the cause. Do not write it to a file in the project. Then return to the workflow that sent you here.
